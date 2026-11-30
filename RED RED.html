@@ -120,6 +120,142 @@
         .animate-fade-slide {
             animation: fadeSlide 0.32s ease-out forwards;
         }
+
+        :root {
+            color-scheme: dark;
+            --page-bg: #09090d;
+            --surface: rgba(20, 17, 22, 0.82);
+            --surface-border: rgba(255, 255, 255, 0.09);
+            --accent: #f04452;
+            --accent-soft: rgba(240, 68, 82, 0.14);
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--page-bg);
+            background-image:
+                radial-gradient(ellipse at 50% -12%, rgba(196, 32, 54, 0.23), transparent 48%),
+                radial-gradient(ellipse at 100% 50%, rgba(115, 20, 45, 0.14), transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: auto, auto, 48px 48px, 48px 48px;
+            background-attachment: fixed;
+        }
+
+        body.high-glow {
+            background-image:
+                radial-gradient(ellipse at 50% -12%, rgba(239, 68, 68, 0.32), transparent 52%),
+                radial-gradient(ellipse at 8% 60%, rgba(220, 38, 38, 0.16), transparent 44%),
+                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+        }
+
+        header.sticky {
+            background: rgba(9, 9, 13, 0.78);
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            backdrop-filter: blur(20px) saturate(150%);
+        }
+
+        .crimson-card {
+            background: linear-gradient(145deg, rgba(24, 20, 26, 0.92), rgba(13, 12, 17, 0.92));
+            border-color: var(--surface-border);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+        }
+
+        .crimson-card:hover {
+            border-color: rgba(240, 68, 82, 0.34);
+        }
+
+        #profile > .crimson-card {
+            background:
+                radial-gradient(ellipse at 5% 0%, rgba(240, 68, 82, 0.11), transparent 44%),
+                linear-gradient(145deg, rgba(24, 20, 26, 0.96), rgba(13, 12, 17, 0.94));
+        }
+
+        #skillShowcaseCard {
+            background:
+                radial-gradient(ellipse at 100% 0%, rgba(240, 68, 82, 0.07), transparent 38%),
+                linear-gradient(145deg, rgba(24, 20, 26, 0.94), rgba(13, 12, 17, 0.94));
+        }
+
+        #project article {
+            border-radius: 1.4rem;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+        }
+
+        #project article:hover {
+            border-color: rgba(240, 68, 82, 0.42);
+            box-shadow: 0 24px 58px rgba(0, 0, 0, 0.32), 0 0 30px rgba(220, 38, 38, 0.09);
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #fb7185;
+            outline-offset: 3px;
+        }
+
+        input,
+        textarea {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            box-shadow: 0 0 0 4px rgba(240, 68, 82, 0.12);
+        }
+
+        @media (max-width: 420px) {
+            header.sticky > div:first-child {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            header.sticky > div:first-child > div {
+                gap: 0.4rem;
+            }
+
+            header.sticky button[onclick="openContactModal()"] {
+                width: 2.5rem;
+                height: 2.5rem;
+                justify-content: center;
+                padding: 0;
+            }
+
+            header.sticky button[onclick="openContactModal()"] span {
+                display: none;
+            }
+
+            main {
+                padding-bottom: 4rem;
+            }
+
+            div{
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-red-500 selection:text-white">
@@ -132,7 +268,7 @@
                 <!-- Left: Brand Logo 'Atom' -->
                 <a href="#profile" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center shadow-red-glow group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-code text-white text-lg"></i>
+                        <i class="fa-solid fa-code text-white text-lg"footer></i>
                     </div>
                     <div>
                         <span class="block text-xl font-bold tracking-wide text-white leading-none">
@@ -284,7 +420,7 @@
                                 <i class="fa-solid fa-layer-group"></i>
                                 ดูทักษะและความเชี่ยวชาญ
                             </a>
-                            <a href="#project" class="px-6 py-3 rounded-xl bg-crimson-850 hover:bg-crimson-800 border border-red-500/30 text-rose-100 text-sm font-medium transition-all flex items-center gap-2">
+                            <a href="#project" class="px-6 py-3 rounded-xl bg-crimson-850 hover:bg-crimson-800 border border-red-500/30 text-rose-100 text-sm font-medium transition-all flex items-center gap-2 test-class">
                                 <i class="fa-solid fa-eye text-red-400"></i>
                                 ชมผลงานที่ผ่านมา
                             </a>
