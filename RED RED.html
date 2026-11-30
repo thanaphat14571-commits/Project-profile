@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atom | WEB DEVELOPER Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt (Thai) & JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        crimson: {
+                            950: '#0d0305',
+                            900: '#170609',
+                            850: '#21090e',
+                            800: '#2e0d14',
+                            700: '#45121d',
+                            600: '#991b1b',
+                            500: '#dc2626',
+                            400: '#ef4444',
+                            300: '#f87171',
+                        }
+                    },
+                    boxShadow: {
+                        'red-glow': '0 0 25px rgba(239, 68, 68, 0.25)',
+                        'red-glow-lg': '0 0 40px rgba(220, 38, 38, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Subtle Grid Background */
+        body {
+            background-color: #0d0305;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.16) 0%, transparent 55%),
+                radial-gradient(circle at 85% 40%, rgba(153, 27, 27, 0.12) 0%, transparent 45%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* High-contrast light/crimson toggle mode */
+        body.high-glow {
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.28) 0%, transparent 65%),
+                radial-gradient(circle at 15% 60%, rgba(220, 38, 38, 0.18) 0%, transparent 50%);
+        }
+
+        /* Custom Scrollbar for Code Box */
+        .code-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .code-scroll::-webkit-scrollbar-track {
+            background: #090203;
+            border-radius: 9999px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: #45121d;
+            border-radius: 9999px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+
+        /* Glassmorphism Card Effect */
+        .crimson-card {
+            background: linear-gradient(145deg, rgba(33, 9, 14, 0.85), rgba(20, 5, 8, 0.92));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(239, 68, 68, 0.22);
+        }
+
+        .crimson-card:hover {
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        /* Dropdown Animation */
+        .dropdown-panel {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) translateX(-50%);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dropdown-wrapper:hover .dropdown-panel,
+        .dropdown-wrapper.active .dropdown-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) translateX(-50%);
+        }
+
+        /* Tab Fade Transition */
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-slide {
+            animation: fadeSlide 0.32s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-red-500 selection:text-white">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 border-b border-red-500/20 bg-[#0d0305]/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Left: Brand Logo 'Atom' -->
+                <a href="#profile" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center shadow-red-glow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-code text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold tracking-wide text-white leading-none">
+                            Atom<span class="text-red-500">.</span>
+                        </span>
+                        <span class="block text-[10px] font-semibold tracking-[0.2em] text-red-300/80 uppercase mt-1">
+                            WEB DEVELOPER
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Center: Navigation Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-2">
+                    <!-- Profile Link -->
+                    <a href="#profile" class="nav-link flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-rose-100/85 hover:text-white hover:bg-red-500/10 transition-all">
+                        <i class="fa-regular fa-user text-red-400"></i>
+                        <span>Profile</span>
+                    </a>
+
+                    <!-- Job Dropdown Menu (Matching Reference Image) -->
+                    <div class="relative dropdown-wrapper" id="jobDropdownWrapper">
+                        <button type="button" onclick="toggleDropdown()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-red-500/15 border border-red-500/30 hover:bg-red-500/25 transition-all">
+                            <i class="fa-solid fa-briefcase text-red-400"></i>
+                            <span>Job</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-red-300 ml-0.5 transition-transform duration-200" id="dropdownArrow"></i>
+                        </button>
+
+                        <!-- Dropdown Card -->
+                        <div class="dropdown-panel absolute left-1/2 top-full mt-3 w-72 rounded-2xl bg-[#1a070b] border border-red-500/35 shadow-2xl shadow-black/80 p-3 z-50">
+                            <div class="px-3 py-1.5 mb-1 border-b border-red-500/15">
+                                <span class="text-xs font-semibold text-red-300/90 tracking-wide">ความเชี่ยวชาญเฉพาะทาง</span>
+                            </div>
+                            
+                            <div class="space-y-1.5 mt-2">
+                                <!-- Item 1: HTML -->
+                                <button type="button" onclick="selectSkillFromNav('html')" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-red-500/20 border border-transparent hover:border-red-500/40 transition-all text-left group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-red-500/20 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:bg-red-500 group-hover:text-white transition-colors">
+                                            <i class="fa-brands fa-html5 text-base"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">HTML</div>
+                                            <div class="text-[11px] text-rose-200/70">Semantic & SEO Structure</div>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right text-xs text-red-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>
+                                </button>
+
+                                <!-- Item 2: CSS -->
+                                <button type="button" onclick="selectSkillFromNav('css')" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-red-500/20 border border-transparent hover:border-red-500/40 transition-all text-left group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                                            <i class="fa-brands fa-css3-alt text-base"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">CSS</div>
+                                            <div class="text-[11px] text-rose-200/70">Modern UI & Responsive</div>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right text-xs text-red-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>
+                                </button>
+
+                                <!-- Item 3: JavaScript -->
+                                <button type="button" onclick="selectSkillFromNav('js')" class="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-red-500/20 border border-transparent hover:border-red-500/40 transition-all text-left group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-red-500/30 flex items-center justify-center text-red-300 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                                            <i class="fa-brands fa-js text-base"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">JavaScript</div>
+                                            <div class="text-[11px] text-rose-200/70">Interactive & Dynamic Logic</div>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right text-xs text-red-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Link -->
+                    <a href="#project" class="nav-link flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-rose-100/85 hover:text-white hover:bg-red-500/10 transition-all">
+                        <i class="fa-regular fa-folder-open text-red-400"></i>
+                        <span>Project</span>
+                    </a>
+                </nav>
+
+                <!-- Right: Glow Toggle & Contact CTA -->
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="toggleGlowMode()" title="ปรับระดับแสงธีมสีแดง" class="w-10 h-10 rounded-xl bg-crimson-850 border border-red-500/30 text-red-300 hover:text-white hover:border-red-400 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-sun text-sm" id="glowIcon"></i>
+                    </button>
+
+                    <button type="button" onclick="openContactModal()" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-rose-500 text-white text-sm font-semibold shadow-red-glow transition-all active:scale-95">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>ติดต่อจ้างงาน</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-crimson-850 border border-red-500/30 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-red-500/20 bg-[#130508] px-4 py-4 space-y-2">
+            <a href="#profile" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-red-500/15">
+                <i class="fa-regular fa-user text-red-400 w-5"></i> Profile
+            </a>
+            <a href="#job" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-white bg-red-500/15 border border-red-500/25">
+                <i class="fa-solid fa-briefcase text-red-400 w-5"></i> Job (ความเชี่ยวชาญ)
+            </a>
+            <a href="#project" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-red-500/15">
+                <i class="fa-regular fa-folder-open text-red-400 w-5"></i> Project (ผลงาน)
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-24">
+
+        <!-- ==================== 1. PROFILE SECTION ==================== -->
+        <section id="profile" class="pt-12 sm:pt-16 scroll-mt-24">
+            <div class="crimson-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden shadow-2xl">
+                <!-- Decorative Red Orb -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Left Intro -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                            พร้อมรับงานพัฒนาเว็บไซต์ & ออกแบบ UI/UX
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+                            สวัสดีครับ, ผม <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-400 to-red-500">Atom</span>
+                            <span class="block text-xl sm:text-2xl font-medium text-rose-100/90 mt-2">
+                                Frontend & Creative Web Developer
+                            </span>
+                        </h1>
+
+                        <p class="text-rose-100/75 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            นักพัฒนาเว็บไซต์ที่มุ่งเน้นการเขียนโค้ดที่สะอาด เป็นระเบียบ (Clean Code) รองรับการแสดงผลทุกหน้าจอ (Responsive Design) ควบคู่กับประสิทธิภาพความเร็วและการทำ SEO เพื่อให้เว็บไซต์ของคุณโดดเด่นและใช้งานได้จริง
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#job" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold shadow-red-glow transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group"></i>
+                                ดูทักษะและความเชี่ยวชาญ
+                            </a>
+                            <a href="#project" class="px-6 py-3 rounded-xl bg-crimson-850 hover:bg-crimson-800 border border-red-500/30 text-rose-100 text-sm font-medium transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-eye text-red-400"></i>
+                                ชมผลงานที่ผ่านมา
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Developer Card / Stats -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-[#110407] border border-red-500/25 p-6 space-y-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-rose-800 flex items-center justify-center text-2xl font-bold text-white shadow-red-glow shrink-0">
+                                    AT
+                                </div>
+                                <div>
+                                    <h2 class="text-lg font-bold text-white">Atom Dev Studio</h2>
+                                    <p class="text-xs text-red-300">HTML5 • CSS3 • JavaScript ES6+</p>
+                                    <div class="flex items-center gap-1.5 mt-1.5 text-xs text-rose-200/70">
+                                        <i class="fa-solid fa-location-dot text-red-400"></i>
+                                        <span>Thailand (Remote / Freelance)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3 pt-2 border-t border-red-500/15 text-center">
+                                <div class="p-3 rounded-xl bg-red-500/5 border border-red-500/15">
+                                    <div class="text-xl sm:text-2xl font-bold text-red-400">25+</div>
+                                    <div class="text-[11px] text-rose-200/70 mt-0.5">โปรเจกต์สำเร็จ</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-red-500/5 border border-red-500/15">
+                                    <div class="text-xl sm:text-2xl font-bold text-red-400">98%</div>
+                                    <div class="text-[11px] text-rose-200/70 mt-0.5">Clean Code</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-red-500/5 border border-red-500/15">
+                                    <div class="text-xl sm:text-2xl font-bold text-red-400">100%</div>
+                                    <div class="text-[11px] text-rose-200/70 mt-0.5">Responsive</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. JOB / EXPERTISE SECTION (MAIN CENTERPIECE) ==================== -->
+        <section id="job" class="scroll-mt-24 space-y-8">
+            <!-- Section Header -->
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                    ความเชี่ยวชาญในการพัฒนาเว็บไซต์
+                </h2>
+                <p class="text-sm sm:text-base text-rose-200/75">
+                    เลือกดูรายละเอียดทักษะและรูปแบบงาน <span class="text-red-400 font-medium">(HTML, CSS, JavaScript)</span>
+                </p>
+
+                <!-- Skill Switcher Pills (Matching Reference Image) -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-4" id="skillTabs">
+                    <button type="button" data-skill="html" onclick="switchSkill('html')" class="skill-tab active flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 bg-red-500/20 border-red-500 text-white shadow-red-glow">
+                        <i class="fa-brands fa-html5 text-red-400 text-base"></i>
+                        <span>HTML</span>
+                    </button>
+
+                    <button type="button" data-skill="css" onclick="switchSkill('css')" class="skill-tab flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 bg-[#1a070b] border-red-500/25 text-rose-200/80 hover:border-red-500/60 hover:text-white">
+                        <i class="fa-brands fa-css3-alt text-rose-400 text-base"></i>
+                        <span>CSS</span>
+                    </button>
+
+                    <button type="button" data-skill="js" onclick="switchSkill('js')" class="skill-tab flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 bg-[#1a070b] border-red-500/25 text-rose-200/80 hover:border-red-500/60 hover:text-white">
+                        <i class="fa-brands fa-js text-red-300 text-base"></i>
+                        <span>JavaScript</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two-Column Showcase Card (Matching Reference Image Layout) -->
+            <div id="skillShowcaseCard" class="crimson-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl transition-all duration-300">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch animate-fade-slide" id="skillContentWrapper">
+                    
+                    <!-- LEFT COLUMN: Skill Description & Scope -->
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <!-- Top Row: Category Badge & Proficiency % -->
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span id="skillBadge" class="px-3.5 py-1 rounded-full bg-red-500/15 border border-red-500/35 text-red-400 text-xs font-bold tracking-wider uppercase">
+                                    FRONTEND STRUCTURE
+                                </span>
+                                <span id="skillProficiency" class="text-xs sm:text-sm font-semibold text-red-400">
+                                    ความเชี่ยวชาญ: 98%
+                                </span>
+                            </div>
+
+                            <!-- Title & Red Progress/Accent Line -->
+                            <div>
+                                <h3 id="skillTitle" class="text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug">
+                                    HTML5 & Semantic Web Architecture
+                                </h3>
+                                <div class="w-full h-1.5 bg-red-950 rounded-full mt-3 overflow-hidden">
+                                    <div id="skillBar" class="h-full bg-gradient-to-r from-red-600 via-red-500 to-rose-400 rounded-full transition-all duration-500" style="width: 98%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Description Paragraph -->
+                            <p id="skillDesc" class="text-rose-100/80 text-sm sm:text-[15px] leading-relaxed pt-1">
+                                วางโครงสร้างเว็บไซต์ด้วยมาตรฐาน HTML5 สมัยใหม่ เน้นความสะอาดของโค้ด (Clean Code) การจัดลำดับโครงสร้างเนื้อหาเพื่อรองรับ SEO (Search Engine Optimization) และการเข้าถึงสำหรับผู้ใช้งานทุกกลุ่ม (Accessibility)
+                            </p>
+                        </div>
+
+                        <!-- Scope List -->
+                        <div class="space-y-3 pt-2">
+                            <h4 class="text-sm font-semibold text-rose-200/90">ขอบเขตงานที่รับพัฒนา:</h4>
+                            <ul id="skillScopeList" class="space-y-2.5 text-sm text-rose-100/85">
+                                <!-- Populated dynamically by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Dark Code Window Preview -->
+                    <div class="lg:col-span-6 flex flex-col">
+                        <div class="flex-1 rounded-2xl bg-[#090203] border border-red-500/25 flex flex-col justify-between overflow-hidden shadow-inner">
+                            
+                            <!-- Window Top Bar -->
+                            <div class="flex items-center justify-between px-4 py-3 bg-[#120407] border-b border-red-500/15">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span id="codeFileName" class="font-mono text-xs text-rose-200/60">index.html</span>
+                                    <button type="button" onclick="copyCodeSnippet()" class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 transition-colors" title="คัดลอกโค้ด">
+                                        <i class="fa-regular fa-copy"></i>
+                                        <span id="copyCodeText">Copy</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Code Content -->
+                            <div class="p-4 sm:p-5 overflow-x-auto code-scroll flex-1 flex items-center">
+                                <pre class="font-mono text-xs sm:text-[13px] leading-relaxed text-rose-100 w-full"><code id="codeDisplay"></code></pre>
+                            </div>
+
+                            <!-- Window Bottom Status Bar -->
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-[#120407] border-t border-red-500/15 text-[11px]">
+                                <span class="text-rose-200/50 font-mono">Author: <strong class="text-rose-200/80">Atom</strong></span>
+                                <span id="codeFooterTag" class="text-red-400 font-medium flex items-center gap-1">
+                                    โครงสร้าง HTML 5 <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. PROJECT SECTION ==================== -->
+        <section id="project" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-red-400">PORTFOLIO SHOWCASE</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ผลงานการพัฒนาเว็บไซต์ (Projects)</h2>
+                </div>
+                <p class="text-sm text-rose-200/70 max-w-md">
+                    ตัวอย่างโปรเจกต์ที่พัฒนาด้วย HTML, CSS และ JavaScript เน้นความสวยงามและประสบการณ์ใช้งานที่ลื่นไหล
+                </p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Project 1 -->
+                <article class="crimson-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-red-glow">
+                    <div>
+                        <!-- Graphic Thumbnail -->
+                        <div class="h-44 bg-gradient-to-br from-[#2b0910] via-[#450d18] to-[#140407] p-5 relative overflow-hidden flex items-center justify-center border-b border-red-500/20">
+                            <div class="w-full h-full rounded-xl bg-[#0d0305]/90 border border-red-500/30 p-3 flex flex-col justify-between group-hover:scale-[1.03] transition-transform">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono text-red-400">ATOM-STORE // E-COMMERCE</span>
+                                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <div class="h-2.5 w-2/3 bg-red-500/40 rounded"></div>
+                                    <div class="h-2 w-1/2 bg-rose-200/20 rounded"></div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="h-10 rounded bg-red-500/15 border border-red-500/20"></div>
+                                    <div class="h-10 rounded bg-red-500/15 border border-red-500/20"></div>
+                                    <div class="h-10 rounded bg-red-500/15 border border-red-500/20"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">HTML5</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">CSS3</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">JavaScript</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition-colors">
+                                RedGear Gaming Store
+                            </h3>
+                            <p class="text-sm text-rose-100/75 leading-relaxed">
+                                เว็บไซต์ร้านค้าอุปกรณ์เกมมิ่งดีไซน์ดุดัน พร้อมระบบตะกร้าสินค้า ตัวกรองหมวดหมู่ และการคำนวณราคาแบบเรียลไทม์ด้วย JavaScript
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <button type="button" onclick="openProjectModal('RedGear Gaming Store', 'เว็บไซต์ร้านค้าออนไลน์สำหรับอุปกรณ์เกมมิ่ง พัฒนาด้วย Semantic HTML5, Modern CSS Grid/Flexbox และ Vanilla JavaScript สำหรับระบบตะกร้าสินค้าและการกรองสินค้าแบบทันที รองรับการใช้งานบนมือถือ 100%', ['HTML5 Semantic', 'CSS Grid & Animations', 'Vanilla JS Cart System'])" class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-600 border border-red-500/35 text-sm font-medium text-white transition-all flex items-center justify-center gap-2">
+                            <span>ดูรายละเอียดโปรเจกต์</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="crimson-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-red-glow">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-[#2b0910] via-[#3b0b14] to-[#140407] p-5 relative overflow-hidden flex items-center justify-center border-b border-red-500/20">
+                            <div class="w-full h-full rounded-xl bg-[#0d0305]/90 border border-red-500/30 p-3 flex flex-col justify-between group-hover:scale-[1.03] transition-transform">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono text-red-400">CORPORATE // LANDING</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-red-500/20 text-[9px] text-red-300">SEO 99</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-red-600 to-rose-400 shrink-0"></div>
+                                    <div class="space-y-1.5 flex-1">
+                                        <div class="h-2.5 w-3/4 bg-white/80 rounded"></div>
+                                        <div class="h-2 w-1/2 bg-red-400/50 rounded"></div>
+                                    </div>
+                                </div>
+                                <div class="h-6 w-24 rounded-md bg-red-600/80"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">HTML5</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">Tailwind CSS</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">SEO</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition-colors">
+                                Crimson Agency Corporate
+                            </h3>
+                            <p class="text-sm text-rose-100/75 leading-relaxed">
+                                เว็บไซต์องค์กรและ Landing Page เปิดตัวบริการ โครงสร้าง SEO เต็มรูปแบบ โหลดไว พร้อมฟอร์มติดต่อและตรวจสอบข้อมูลเบื้องต้น
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <button type="button" onclick="openProjectModal('Crimson Agency Corporate', 'เว็บไซต์แนะนำบริษัทและบริการดิจิทัล ออกแบบ UI/UX โทนสีแดง-ดำระดับพรีเมียม จัดวางโครงสร้างหัวข้อ H1-H3 และ Meta Tags ตามมาตรฐาน SEO พร้อมระบบ Form Validation', ['Semantic SEO Structure', 'Responsive UI/UX', 'Form Validation JS'])" class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-600 border border-red-500/35 text-sm font-medium text-white transition-all flex items-center justify-center gap-2">
+                            <span>ดูรายละเอียดโปรเจกต์</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="crimson-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-red-glow">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-[#2b0910] via-[#450d18] to-[#140407] p-5 relative overflow-hidden flex items-center justify-center border-b border-red-500/20">
+                            <div class="w-full h-full rounded-xl bg-[#0d0305]/90 border border-red-500/30 p-3 flex flex-col justify-between group-hover:scale-[1.03] transition-transform">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-mono text-red-400">ANALYTICS // DASHBOARD</span>
+                                    <i class="fa-solid fa-chart-line text-red-400 text-xs"></i>
+                                </div>
+                                <div class="flex items-end gap-1.5 h-16 pt-2">
+                                    <div class="flex-1 bg-red-500/30 rounded-t h-1/2"></div>
+                                    <div class="flex-1 bg-red-500/50 rounded-t h-3/4"></div>
+                                    <div class="flex-1 bg-red-500 rounded-t h-full"></div>
+                                    <div class="flex-1 bg-rose-400/70 rounded-t h-2/3"></div>
+                                    <div class="flex-1 bg-red-600 rounded-t h-5/6"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">JavaScript</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">CSS UI</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[11px] font-semibold">API</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition-colors">
+                                Atom Task & Analytics UI
+                            </h3>
+                            <p class="text-sm text-rose-100/75 leading-relaxed">
+                                เว็บแอปพลิเคชันจัดการงานและแสดงผลสถิติแบบอินเทอร์แอคทีฟ บันทึกข้อมูลผ่าน LocalStorage พร้อมระบบค้นหาและสลับมุมมอง
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <button type="button" onclick="openProjectModal('Atom Task & Analytics UI', 'แดชบอร์ดบริหารจัดการงานและติดตามผล พัฒนาด้วย JavaScript ES6+ จัดการ State ข้อมูลและบันทึกอัตโนมัติในเบราว์เซอร์ ออกแบบให้ใช้งานง่ายทั้งบนคอมพิวเตอร์และแท็บเล็ต', ['JavaScript ES6+ Logic', 'Interactive Dashboard', 'LocalStorage Data'])" class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-600 border border-red-500/35 text-sm font-medium text-white transition-all flex items-center justify-center gap-2">
+                            <span>ดูรายละเอียดโปรเจกต์</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-red-500/20 bg-[#090203] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center text-white text-xs">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <span class="font-bold text-white">Atom</span>
+                <span class="text-xs text-rose-200/50">© 2026 Web Developer Portfolio. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-4 text-sm text-rose-200/70">
+                <a href="#profile" class="hover:text-red-400 transition-colors">Profile</a>
+                <a href="#job" class="hover:text-red-400 transition-colors">Job</a>
+                <a href="#project" class="hover:text-red-400 transition-colors">Project</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CONTACT MODAL ('ติดต่อจ้างงาน') ==================== -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="crimson-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl border border-red-500/40 animate-fade-slide">
+            <button type="button" onclick="closeContactModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-red-500/15 hover:bg-red-500 text-rose-200 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-red-glow">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white">ติดต่อจ้างงาน Atom</h3>
+                    <p class="text-xs text-rose-200/75">สอบถามรายละเอียดหรือประเมินราคาเว็บไซต์</p>
+                </div>
+            </div>
+
+            <!-- Quick Copy Contact Info -->
+            <div class="p-3.5 rounded-xl bg-[#0b0204] border border-red-500/25 flex items-center justify-between mb-5">
+                <div class="text-xs">
+                    <span class="text-rose-200/60 block">อีเมลติดต่อโดยตรง:</span>
+                    <span class="font-mono text-sm text-red-400 font-medium" id="atomEmail">atom.dev@example.com</span>
+                </div>
+                <button type="button" onclick="copyEmail()" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500 text-xs font-medium text-white transition-colors">
+                    <i class="fa-regular fa-copy mr-1"></i> คัดลอก
+                </button>
+            </div>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-rose-200/85 mb-1.5">ชื่อผู้ติดต่อ / บริษัท</label>
+                    <input type="text" required placeholder="ระบุชื่อของคุณ..." class="w-full px-4 py-2.5 rounded-xl bg-[#0d0305] border border-red-500/30 focus:border-red-500 focus:outline-none text-sm text-white placeholder-rose-200/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-rose-200/85 mb-1.5">ช่องทางติดต่อกลับ (Line ID / Email / เบอร์โทร)</label>
+                    <input type="text" required placeholder="เช่น @lineid หรือ email@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0305] border border-red-500/30 focus:border-red-500 focus:outline-none text-sm text-white placeholder-rose-200/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-rose-200/85 mb-1.5">รายละเอียดงานที่ต้องการพัฒนา</label>
+                    <textarea rows="3" required placeholder="เช่น ต้องการทำเว็บไซต์บริษัท, Landing Page, หน้าเว็บขายสินค้า..." class="w-full px-4 py-2.5 rounded-xl bg-[#0d0305] border border-red-500/30 focus:border-red-500 focus:outline-none text-sm text-white placeholder-rose-200/30"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-rose-500 text-white font-semibold text-sm shadow-red-glow transition-all">
+                    ส่งข้อความติดต่อ Atom
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="crimson-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl border border-red-500/40 animate-fade-slide">
+            <button type="button" onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-red-500/15 hover:bg-red-500 text-rose-200 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">PROJECT DETAILS</span>
+            <h3 id="modalProjectTitle" class="text-2xl font-bold text-white mt-1 mb-3"></h3>
+            <p id="modalProjectDesc" class="text-sm text-rose-100/80 leading-relaxed mb-5"></p>
+            <div class="space-y-2 mb-6">
+                <span class="text-xs font-semibold text-rose-200/70">เทคโนโลยีที่ใช้พัฒนา:</span>
+                <div id="modalProjectTags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-crimson-850 border border-red-500/30 text-sm text-white hover:bg-crimson-800">
+                    ปิดหน้าต่าง
+                </button>
+                <button type="button" onclick="closeProjectModal(); openContactModal();" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold text-white shadow-red-glow">
+                    สนใจจ้างทำเว็บลักษณะนี้
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#1f080c] border border-red-500 text-white text-sm shadow-2xl shadow-red-950">
+        <i class="fa-solid fa-circle-check text-red-400 text-base"></i>
+        <span id="toastMessage">ดำเนินการเรียบร้อย</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Data for HTML, CSS, and JavaScript Expertise Showcase
+        const skillsData = {
+            html: {
+                badge: 'FRONTEND STRUCTURE',
+                proficiency: 'ความเชี่ยวชาญ: 98%',
+                percent: '98%',
+                title: 'HTML5 & Semantic Web Architecture',
+                desc: 'วางโครงสร้างเว็บไซต์ด้วยมาตรฐาน HTML5 สมัยใหม่ เน้นความสะอาดของโค้ด (Clean Code) การจัดลำดับโครงสร้างเนื้อหาเพื่อรองรับ SEO (Search Engine Optimization) และการเข้าถึงสำหรับผู้ใช้งานทุกกลุ่ม (Accessibility)',
+                scopes: [
+                    'ออกแบบโครงสร้างเว็บไซต์องค์กร, เว็บขายสินค้า และ Landing Page',
+                    'จัดวาง Semantic Tags (<header>, <main>, <article>, <section>) เพื่ออันดับ SEO ที่ดี',
+                    'สร้างแบบฟอร์มรับข้อมูล (Web Forms) พร้อมระบบตรวจสอบความถูกต้องเบื้องต้น',
+                    'รองรับมาตรฐาน Web Standards และทำงานร่วมกับทุกเบราว์เซอร์ได้อย่างสมบูรณ์'
+                ],
+                fileName: 'index.html',
+                footerTag: 'โครงสร้าง HTML 5',
+                rawCode: `<!-- โครงสร้าง Semantic HTML5 มาตรฐานโดย Atom -->
+<article class="portfolio-card" data-author="Atom">
+  <header>
+    <h1>ยินดีต้อนรับสู่เว็บไซต์ของ Atom</h1>
+    <p class="subtitle">พัฒนาเว็บไซต์คุณภาพด้วยมาตรฐานสมัยใหม่</p>
+  </header>
+  <section aria-label="รายละเอียดบริการ">
+    <p>โครงสร้างสะอาด โหลดไว รองรับ SEO 100%</p>
+  </section>
+</article>`,
+                highlightedCode: `<span class="text-rose-300/50">&lt;!-- โครงสร้าง Semantic HTML5 มาตรฐานโดย Atom --&gt;</span>
+<span class="text-red-400">&lt;article</span> <span class="text-rose-300">class</span>=<span class="text-amber-300">"portfolio-card"</span> <span class="text-rose-300">data-author</span>=<span class="text-amber-300">"Atom"</span><span class="text-red-400">&gt;</span>
+  <span class="text-red-400">&lt;header&gt;</span>
+    <span class="text-red-400">&lt;h1&gt;</span><span class="text-white">ยินดีต้อนรับสู่เว็บไซต์ของ Atom</span><span class="text-red-400">&lt;/h1&gt;</span>
+    <span class="text-red-400">&lt;p</span> <span class="text-rose-300">class</span>=<span class="text-amber-300">"subtitle"</span><span class="text-red-400">&gt;</span><span class="text-white">พัฒนาเว็บไซต์คุณภาพด้วยมาตรฐานสมัยใหม่</span><span class="text-red-400">&lt;/p&gt;</span>
+  <span class="text-red-400">&lt;/header&gt;</span>
+  <span class="text-red-400">&lt;section</span> <span class="text-rose-300">aria-label</span>=<span class="text-amber-300">"รายละเอียดบริการ"</span><span class="text-red-400">&gt;</span>
+    <span class="text-red-400">&lt;p&gt;</span><span class="text-white">โครงสร้างสะอาด โหลดไว รองรับ SEO 100%</span><span class="text-red-400">&lt;/p&gt;</span>
+  <span class="text-red-400">&lt;/section&gt;</span>
+<span class="text-red-400">&lt;/article&gt;</span>`
+            },
+            css: {
+                badge: 'MODERN UI & STYLING',
+                proficiency: 'ความเชี่ยวชาญ: 95%',
+                percent: '95%',
+                title: 'CSS3, Responsive Layout & UI Animation',
+                desc: 'ออกแบบหน้าตาเว็บไซต์ให้สวยงาม ทันสมัย และมีเอกลักษณ์ ด้วยเทคนิค CSS Grid, Flexbox และ Tailwind CSS พร้อมระบบ Responsive ที่ปรับขนาดอัตโนมัติทั้งบนมือถือ แท็บเล็ต และหน้าจอคอมพิวเตอร์',
+                scopes: [
+                    'ออกแบบ Responsive Web Design รองรับทุกขนาดหน้าจอ (Mobile-First)',
+                    'สร้างแอนิเมชันและเอฟเฟกต์ Hover/Transition ที่ลื่นไหลดูเป็นมืออาชีพ',
+                    'จัดระบบ Theme สี, Typography และ Glassmorphism UI ที่อ่านง่ายสบายตา',
+                    'ปรับแต่งประสิทธิภาพ CSS ให้แสดงผลรวดเร็วโดยไม่หนักเครื่อง'
+                ],
+                fileName: 'style.css',
+                footerTag: 'ดีไซน์ CSS3 & UI',
+                rawCode: `/* สไตล์การ์ดธีมสีแดงระดับพรีเมียมโดย Atom */
+.portfolio-card {
+  background: linear-gradient(145deg, #21090e, #120407);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 1.5rem;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.25);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  border-color: #ef4444;
+}`,
+                highlightedCode: `<span class="text-rose-300/50">/* สไตล์การ์ดธีมสีแดงระดับพรีเมียมโดย Atom */</span>
+<span class="text-red-400">.portfolio-card</span> {
+  <span class="text-rose-300">background</span>: <span class="text-amber-300">linear-gradient(145deg, #21090e, #120407)</span>;
+  <span class="text-rose-300">border</span>: <span class="text-amber-300">1px solid rgba(239, 68, 68, 0.35)</span>;
+  <span class="text-rose-300">border-radius</span>: <span class="text-amber-300">1.5rem</span>;
+  <span class="text-rose-300">box-shadow</span>: <span class="text-amber-300">0 0 25px rgba(239, 68, 68, 0.25)</span>;
+  <span class="text-rose-300">transition</span>: <span class="text-amber-300">transform 0.3s ease, border-color 0.3s ease</span>;
+}
+<span class="text-red-400">.portfolio-card:hover</span> {
+  <span class="text-rose-300">transform</span>: <span class="text-amber-300">translateY(-4px)</span>;
+  <span class="text-rose-300">border-color</span>: <span class="text-amber-300">#ef4444</span>;
+}`
+            },
+            js: {
+                badge: 'INTERACTIVE & LOGIC',
+                proficiency: 'ความเชี่ยวชาญ: 92%',
+                percent: '92%',
+                title: 'JavaScript ES6+ & Interactive Web App',
+                desc: 'เพิ่มชีวิตชีวาและความฉลาดให้กับเว็บไซต์ด้วย JavaScript สมัยใหม่ จัดการระบบโต้ตอบกับผู้ใช้งาน (DOM Manipulation), การคำนวณข้อมูลแบบเรียลไทม์ และการเชื่อมต่อ API อย่างมีประสิทธิภาพ',
+                scopes: [
+                    'พัฒนาระบบโต้ตอบบนหน้าเว็บ เช่น Tab, Modal, Dropdown และระบบค้นหา',
+                    'เขียนโค้ด JavaScript ES6+ ที่อ่านง่าย แยกส่วนการทำงานชัดเจนและดูแลรักษาง่าย',
+                    'เชื่อมต่อ REST API / JSON เพื่อดึงข้อมูลมาแสดงผลแบบไดนามิก',
+                    'สร้างระบบตรวจสอบข้อมูลฟอร์ม (Validation) และแจ้งเตือนผู้ใช้งานอย่างแม่นยำ'
+                ],
+                fileName: 'app.js',
+                footerTag: 'ระบบ JavaScript ES6+',
+                rawCode: `// ระบบจัดการพอร์ตโฟลิโอแบบอินเทอร์แอคทีฟโดย Atom
+const initAtomPortfolio = (developer = "Atom") => {
+  const skills = ["HTML5", "CSS3", "JavaScript"];
+  console.log(\`Welcome to \${developer}'s Web Studio!\`);
+
+  return skills.map(skill => ({
+    name: skill,
+    readyForWork: true
+  }));
+};
+initAtomPortfolio();`,
+                highlightedCode: `<span class="text-rose-300/50">// ระบบจัดการพอร์ตโฟลิโอแบบอินเทอร์แอคทีฟโดย Atom</span>
+<span class="text-red-400">const</span> <span class="text-rose-200">initAtomPortfolio</span> = (<span class="text-amber-300">developer = "Atom"</span>) <span class="text-red-400">=&gt;</span> {
+  <span class="text-red-400">const</span> skills = [<span class="text-amber-300">"HTML5"</span>, <span class="text-amber-300">"CSS3"</span>, <span class="text-amber-300">"JavaScript"</span>];
+  console.<span class="text-rose-300">log</span>(<span class="text-amber-300">\`Welcome to \${developer}'s Web Studio!\`</span>);
+
+  <span class="text-red-400">return</span> skills.<span class="text-rose-300">map</span>(skill <span class="text-red-400">=&gt;</span> ({
+    name: skill,
+    readyForWork: <span class="text-red-400">true</span>
+  }));
+};
+<span class="text-rose-200">initAtomPortfolio</span>();`
+            }
+        };
+
+        let currentSkillKey = 'html';
+
+        // Switch Skill Content Function
+        function switchSkill(skillKey) {
+            const data = skillsData[skillKey];
+            if (!data) return;
+            currentSkillKey = skillKey;
+
+            // Update Tab Button Styles
+            document.querySelectorAll('.skill-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-skill') === skillKey;
+                if (isSelected) {
+                    btn.className = 'skill-tab active flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 bg-red-500/20 border-red-500 text-white shadow-red-glow';
+                } else {
+                    btn.className = 'skill-tab flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 bg-[#1a070b] border-red-500/25 text-rose-200/80 hover:border-red-500/60 hover:text-white';
+                }
+            });
+
+            // Re-trigger subtle fade animation
+            const wrapper = document.getElementById('skillContentWrapper');
+            wrapper.classList.remove('animate-fade-slide');
+            void wrapper.offsetWidth; // trigger reflow
+            wrapper.classList.add('animate-fade-slide');
+
+            // Update Left Column Content
+            document.getElementById('skillBadge').textContent = data.badge;
+            document.getElementById('skillProficiency').textContent = data.proficiency;
+            document.getElementById('skillTitle').textContent = data.title;
+            document.getElementById('skillBar').style.width = data.percent;
+            document.getElementById('skillDesc').textContent = data.desc;
+
+            const scopeListEl = document.getElementById('skillScopeList');
+            scopeListEl.innerHTML = data.scopes.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-regular fa-circle-check text-red-400 mt-1 shrink-0"></i>
+                    <span>${escapeHtmlTagsInText(item)}</span>
+                </li>
+            `).join('');
+
+            // Update Right Code Window Content
+            document.getElementById('codeFileName').textContent = data.fileName;
+            document.getElementById('codeDisplay').innerHTML = data.highlightedCode;
+            document.getElementById('codeFooterTag').innerHTML = `${data.footerTag} <i class="fa-solid fa-arrow-right text-[10px]"></i>`;
+            document.getElementById('copyCodeText').textContent = 'Copy';
+        }
+
+        // Escape angle brackets inside bullet text so tags like <header> show properly
+        function escapeHtmlTagsInText(str) {
+            return str.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Select Skill from Navbar Dropdown & Smooth Scroll to #job
+        function selectSkillFromNav(skillKey) {
+            switchSkill(skillKey);
+            const dropdownWrapper = document.getElementById('jobDropdownWrapper');
+            dropdownWrapper.classList.remove('active');
+            document.getElementById('job').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle Dropdown on Click (helpful for touch/tablet)
+        function toggleDropdown() {
+            const wrapper = document.getElementById('jobDropdownWrapper');
+            wrapper.classList.toggle('active');
+        }
+
+        // Close dropdown if clicked outside
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('jobDropdownWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                wrapper.classList.remove('active');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Theme Glow Intensity Toggle
+        function toggleGlowMode() {
+            document.body.classList.toggle('high-glow');
+            const isHigh = document.body.classList.contains('high-glow');
+            showToast(isHigh ? 'เปิดโหมดแสงสีแดงเข้มข้น (High Glow)' : 'กลับสู่โหมดแสงมาตรฐาน');
+        }
+
+        // Copy Code Snippet
+        function copyCodeSnippet() {
+            const rawText = skillsData[currentSkillKey].rawCode;
+            copyToClipboard(rawText, () => {
+                document.getElementById('copyCodeText').textContent = 'Copied!';
+                showToast(`คัดลอกโค้ด ${skillsData[currentSkillKey].fileName} เรียบร้อยแล้ว`);
+            });
+        }
+
+        // Copy Email
+        function copyEmail() {
+            const email = document.getElementById('atomEmail').textContent;
+            copyToClipboard(email, () => {
+                showToast('คัดลอกอีเมล atom.dev@example.com เรียบร้อยแล้ว');
+            });
+        }
+
+        // Fallback-safe Clipboard Helper
+        function copyToClipboard(text, callback) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                if (callback) callback();
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Contact Modal Controls
+        function openContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            closeContactModal();
+            showToast('ส่งข้อความถึง Atom เรียบร้อยแล้ว! จะติดต่อกลับโดยเร็วที่สุด');
+        }
+
+        // Project Detail Modal Controls
+        function openProjectModal(title, desc, tags) {
+            document.getElementById('modalProjectTitle').textContent = title;
+            document.getElementById('modalProjectDesc').textContent = desc;
+            document.getElementById('modalProjectTags').innerHTML = tags.map(tag => `
+                <span class="px-3 py-1 rounded-lg bg-red-500/20 border border-red-500/35 text-xs font-medium text-red-300">${tag}</span>
+            `).join('');
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Initialize Default View (HTML) on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            switchSkill('html');
+        });
+    </script>
+</body>
+</html>
